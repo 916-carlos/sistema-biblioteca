@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Livro</title>
+</head>
+<body>
+
+<h1>Cadastro de Livro</h1>
+
+<form th:action="@{/livros/salvar}" th:object="${livro}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Título:</label>
+    <input type="text" th:field="*{titulo}" required>
+
+    <br><br>
+
+    <label>ISBN:</label>
+    <input type="text" th:field="*{isbn}" required>
+
+    <br><br>
+
+    <label>Autor:</label>
+    <select th:field="*{autor}" required>
+        <option value="">Selecione um autor</option>
+        <option th:each="autor : ${autores}"
+                th:value="${autor.id}"
+                th:text="${autor.nome}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Categoria:</label>
+    <select th:field="*{categoria}" required>
+        <option value="">Selecione uma categoria</option>
+        <option th:each="categoria : ${categorias}"
+                th:value="${categoria.id}"
+                th:text="${categoria.nome}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Salvar</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/livros}">Voltar para a lista</a>
+
+</body>
+</html>

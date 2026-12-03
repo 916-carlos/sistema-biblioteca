@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Autor</title>
+</head>
+<body>
+
+<h1>Cadastrar Autor</h1>
+
+<form action="/autores/salvar" method="post">
+
+  <label>Nome:</label>
+  <input type="text" name="nome" required>
+
+  <br><br>
+
+  <label>Nacionalidade:</label>
+  <input type="text" name="nacionalidade" required>
+
+  <br><br>
+
+  <button type="submit">Salvar</button>
+
+</form>
+
+<br>
+
+<a href="/autores">Voltar</a>
+
+</body>
+</html>

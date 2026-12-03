@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca - Livros</title>
+</head>
+
+<body>
+
+<h1>Lista de Livros</h1>
+
+<a href="/livros/novo">Cadastrar Livro</a>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>ISBN</th>
+        <th>Autor</th>
+        <th>Categoria</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="livro : ${livros}">
+
+        <td th:text="${livro.id}"></td>
+
+        <td th:text="${livro.titulo}"></td>
+
+        <td th:text="${livro.isbn}"></td>
+
+        <td th:text="${livro.autor != null ? livro.autor.nome : 'Sem autor'}"></td>
+
+        <td th:text="${livro.categoria != null ? livro.categoria.nome : 'Sem categoria'}"></td>
+
+        <td>
+            <a th:href="@{/livros/editar/{id}(id=${livro.id})}">
+                Editar
+            </a>
+
+            |
+
+            <a th:href="@{/livros/excluir/{id}(id=${livro.id})}"
+               onclick="return confirm('Deseja excluir este livro?')">
+                Excluir
+            </a>
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

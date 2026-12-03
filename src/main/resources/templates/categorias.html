@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Categorias</title>
+</head>
+<body>
+
+<h1>Lista de Categorias</h1>
+
+<a th:href="@{/categorias/novo}">Cadastrar nova categoria</a>
+
+<br><br>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Ações</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr th:each="categoria : ${categorias}">
+    <td th:text="${categoria.id}"></td>
+    <td th:text="${categoria.nome}"></td>
+
+    <td>
+      <a th:href="@{/categorias/editar/{id}(id=${categoria.id})}">
+        Editar
+      </a>
+
+      <a th:href="@{/categorias/excluir/{id}(id=${categoria.id})}"
+         onclick="return confirm('Deseja excluir esta categoria?')">
+        Excluir
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
